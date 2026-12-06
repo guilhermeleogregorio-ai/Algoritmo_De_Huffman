@@ -1,0 +1,45 @@
+// Trabalho Pratico 06 - Algoritmo de Huffman
+#include <stdio.h>
+#include <string.h>
+#include "huffman.h"
+
+#define TAM_LINHA 10000
+#define TAM_COMANDO 20
+
+void comando_add(t_huffman *huffman, char *linha) {
+    char simbolo;
+    int frequencia;
+
+    if (sscanf(linha, "%*s %c %d", &simbolo, &frequencia) == 2 && frequencia > 0) {
+        adicionar_frequencia(huffman, simbolo, frequencia);
+    }
+}
+
+int executar_comando(t_huffman *huffman, char *comando, char *linha) {
+    if (strcmp(comando, "add") == 0) {
+        comando_add(huffman, linha);
+    } else if (strcmp(comando, "clear") == 0) {
+        zerar_huffman(huffman);
+    } else if (strcmp(comando, "exit") == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+int main() {
+    t_huffman huffman;
+    char linha[TAM_LINHA];
+    char comando[TAM_COMANDO];
+    int continuar = 1;
+
+    iniciar_huffman(&huffman);
+
+    while (continuar && fgets(linha, TAM_LINHA, stdin) != NULL) {
+        if (sscanf(linha, "%19s", comando) == 1) {
+            continuar = executar_comando(&huffman, comando, linha);
+        }
+    }
+
+    zerar_huffman(&huffman);
+    return 0;
+}
