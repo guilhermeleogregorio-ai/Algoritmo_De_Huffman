@@ -24,5 +24,6 @@ void zerar_huffman(t_huffman *huffman);
 void adicionar_frequencia(t_huffman *huffman, char simbolo, int frequencia);
 void calcular_codigos(t_huffman *huffman);
 void imprimir_tabela(t_huffman *huffman);
+int codificar(t_huffman *huffman, char *texto);
 
 #endif

@@ -15,6 +15,16 @@ void comando_add(t_huffman *huffman, char *linha) {
     }
 }
 
+void comando_cod(t_huffman *huffman, char *linha) {
+    char texto[TAM_LINHA] = "";
+
+    sscanf(linha, "%*s %s", texto);
+    if (!codificar(huffman, texto)) {
+        printf("invalid\n");
+    }
+}
+
+
 int executar_comando(t_huffman *huffman, char *comando, char *linha) {
     if (strcmp(comando, "add") == 0) {
         comando_add(huffman, linha);
@@ -24,6 +34,8 @@ int executar_comando(t_huffman *huffman, char *comando, char *linha) {
         imprimir_tabela(huffman); 
     }else if (strcmp(comando, "clear") == 0) {
         zerar_huffman(huffman);
+    } else if (strcmp(comando, "cod") == 0) {
+        comando_cod(huffman, linha);
     } else if (strcmp(comando, "exit") == 0) {
         return 0;
     }

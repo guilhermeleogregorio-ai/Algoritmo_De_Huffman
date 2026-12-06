@@ -155,3 +155,69 @@ void imprimir_tabela(t_huffman *huffman) {
         }
     }
 }
+
+// retorna 1 se todos os caracteres do texto tem codigo
+int texto_tem_codigo(t_huffman *huffman, char *texto) {
+    for (int i = 0; texto[i] != '\0'; i++) {
+        if (huffman->codigos[(unsigned char)texto[i]][0] == '\0') {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int quantidade_codigos(t_huffman *huffman) {
+    int quantidade = 0;
+
+    for (int i = 0; i < TAM_ALFABETO; i++) {
+        if (huffman->codigos[i][0] != '\0') {
+            quantidade++;
+        }
+    }
+    return quantidade;
+}
+
+// minimo de bits para representar essa quantidade de caracteres
+int bits_minimos(int quantidade) {
+    int bits = 0;
+    int combinacoes = 1;
+
+    while (combinacoes < quantidade) {
+        combinacoes = combinacoes * 2;
+        bits++;
+    }
+    if (bits == 0) {
+        bits = 1;
+    }
+    return bits;
+}
+
+// imprime os bits do texto e retorna quantos bits foram
+int imprimir_bits(t_huffman *huffman, char *texto) {
+    int total = 0;
+
+    for (int i = 0; texto[i] != '\0'; i++) {
+        char *codigo = huffman->codigos[(unsigned char)texto[i]];
+        printf("%s", codigo);
+        total += strlen(codigo);
+    }
+    return total;
+}
+
+// retorna 0 se o texto estiver vazio ou tiver caractere sem codigo
+int codificar(t_huffman *huffman, char *texto) {
+    int tamanho = strlen(texto);
+
+    if (tamanho == 0 || !texto_tem_codigo(huffman, texto)) {
+        return 0;
+    }
+
+    int total_bits = imprimir_bits(huffman, texto);
+    int bits_min = bits_minimos(quantidade_codigos(huffman));
+    double taxa_8_bits = 100.0 * total_bits / (8 * tamanho);
+    double taxa_minima = 100.0 * total_bits / (bits_min * tamanho);
+
+    printf(" %.2f%% %.2f%%\n", taxa_8_bits, taxa_minima);
+    return 1;
+}
+
