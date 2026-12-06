@@ -24,6 +24,17 @@ void comando_cod(t_huffman *huffman, char *linha) {
     }
 }
 
+void comando_dec(t_huffman *huffman, char *linha) {
+    char bits[TAM_LINHA] = "";
+    char saida[TAM_LINHA] = "";
+
+    if (sscanf(linha, "%*s %s", bits) == 1 && decodificar(huffman, bits, saida)) {
+        printf("%s\n", saida);
+    } else {
+        printf("invalid\n");
+    }
+}
+
 
 int executar_comando(t_huffman *huffman, char *comando, char *linha) {
     if (strcmp(comando, "add") == 0) {
@@ -36,6 +47,8 @@ int executar_comando(t_huffman *huffman, char *comando, char *linha) {
         zerar_huffman(huffman);
     } else if (strcmp(comando, "cod") == 0) {
         comando_cod(huffman, linha);
+    } else if (strcmp(comando, "dec") == 0) {
+        comando_dec(huffman, linha);
     } else if (strcmp(comando, "exit") == 0) {
         return 0;
     }

@@ -221,3 +221,52 @@ int codificar(t_huffman *huffman, char *texto) {
     return 1;
 }
 
+// le os bits a partir de *pos, andando na arvore ate chegar numa folha
+// retorna o caractere, ou -1 se os bits forem invalidos ou acabarem no meio de um codigo
+int ler_simbolo(t_huffman_tree *raiz, char *bits, int *pos) {
+    t_huffman_tree *atual = raiz;
+
+    if (eh_folha(raiz)) {
+        if (bits[*pos] != '0') {
+            return -1;
+        }
+        (*pos)++;
+        return (unsigned char)raiz->simbolo;
+    }
+
+    while (!eh_folha(atual)) {
+        if (bits[*pos] == '0') {
+            atual = atual->esquerda;
+        } else if (bits[*pos] == '1') {
+            atual = atual->direita;
+        } else {
+            return -1;
+        }
+        if (atual == NULL) {
+            return -1;
+        }
+        (*pos)++;
+    }
+    return (unsigned char)atual->simbolo;
+}
+
+// retorna 0 se os bits forem invalidos
+int decodificar(t_huffman *huffman, char *bits, char *saida) {
+    int pos = 0;
+    int tamanho = 0;
+
+    if (huffman->raiz == NULL) {
+        return 0;
+    }
+    while (bits[pos] != '\0') {
+        int simbolo = ler_simbolo(huffman->raiz, bits, &pos);
+        if (simbolo < 0) {
+            return 0;
+        }
+        saida[tamanho] = simbolo;
+        tamanho++;
+    }
+    saida[tamanho] = '\0';
+    return 1;
+}
+
