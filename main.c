@@ -18,7 +18,11 @@ void comando_add(t_huffman *huffman, char *linha) {
 int executar_comando(t_huffman *huffman, char *comando, char *linha) {
     if (strcmp(comando, "add") == 0) {
         comando_add(huffman, linha);
-    } else if (strcmp(comando, "clear") == 0) {
+    } else if (strcmp(comando, "calc") == 0) {
+        calcular_codigos(huffman);
+    } else if (strcmp(comando, "print") == 0) {
+        imprimir_tabela(huffman); 
+    }else if (strcmp(comando, "clear") == 0) {
         zerar_huffman(huffman);
     } else if (strcmp(comando, "exit") == 0) {
         return 0;

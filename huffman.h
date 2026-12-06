@@ -10,6 +10,7 @@ typedef struct no {
     int frequencia;
     struct no *esquerda;
     struct no *direita;
+    struct no *proximo;
 } t_huffman_tree;
 
 typedef struct {
@@ -21,5 +22,7 @@ typedef struct {
 void iniciar_huffman(t_huffman *huffman);
 void zerar_huffman(t_huffman *huffman);
 void adicionar_frequencia(t_huffman *huffman, char simbolo, int frequencia);
+void calcular_codigos(t_huffman *huffman);
+void imprimir_tabela(t_huffman *huffman);
 
 #endif
